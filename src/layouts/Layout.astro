@@ -1,0 +1,69 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+import SEO from '../components/SEO.astro';
+import MainNav from '../components/layout/MainNav.astro';
+import Footer from '../components/layout/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogDescription?: string;
+  metaImg?: string;
+  metaImgAlt?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+  logo?: string;
+  navLinks?: { label: string; href: string }[];
+}
+
+const {
+  title, description, ogDescription, metaImg, metaImgAlt,
+  noindex, schema, ogType, logo, navLinks = [],
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+
+    <SEO
+      title={title}
+      description={description}
+      ogDescription={ogDescription}
+      image={metaImg}
+      imageAlt={metaImgAlt}
+      type={ogType}
+      noindex={noindex}
+      schema={schema}
+    />
+
+     <Font
+    cssVariable="--font-archivo"
+    preload={[
+      { subset: "latin", weight: 800, style: "normal" },
+      { subset: "latin", weight: 400, style: "normal" },
+    ]}
+  />
+    <slot name="head" />
+  </head>
+
+  <body class="antialiased">
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+    <MainNav {logo} {navLinks} />
+    <main id="main" tabindex="-1" class="relative">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

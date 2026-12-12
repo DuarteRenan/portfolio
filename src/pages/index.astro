@@ -1,22 +1,32 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/sections/Hero.astro";
-import ProjectsSection from "../components/sections/ProjectsSection.astro";
-import About from "../components/sections/About.astro";
-import Skills from "../components/sections/Skills.astro"
-import Career from "../components/sections/Career.astro"
-import Contact from "../components/sections/Contact.astro"
-import Footer from "../components/sections/Footer.astro";
-
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Servicos from '../components/Servicos.astro';
+import Trabalhos from '../components/Trabalhos.astro';
+import Processo from '../components/Processo.astro';
+import Sobre from '../components/Sobre.astro';
+import Faq from '../components/Faq.astro';
+import Contato from '../components/Contato.astro';
 ---
 
-<BaseLayout>
-	<Hero />
-	<ProjectsSection />
-	<Skills />
-	<About />
-	<Career />
-	<Contact />
-	<Footer />
-	
-</BaseLayout>
+<Layout
+  title="Landing pages para profissionais liberais"
+  description="Descrição específica desta página, com até ~155 caracteres."
+  metaImg="/og/landing-pages.png"
+>
+
+<Hero />
+
+<Servicos />
+
+<Trabalhos />
+
+<Processo />
+
+<Sobre />
+
+<Faq />
+
+<Contato />
+
+</Layout>

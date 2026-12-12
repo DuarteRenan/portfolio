@@ -1,0 +1,84 @@
+---
+import { SITE } from '../data/site';
+---
+
+<!-- 06 FAQ: mesmas 11 perguntas, agrupadas em 3 blocos, em acordeão nativo -->
+<section id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <p class="label" aria-hidden="true">06 / Perguntas frequentes</p>
+    <h2 id="t-faq">Tudo combinado antes de começar.</h2>
+    <p class="intro">O que está incluído, como funciona o pagamento e quanto tempo leva.</p>
+
+    <div class="faq">
+
+      <div class="faq-group">
+        <h3>Valores e pagamento</h3>
+        <div>
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Depende do tipo de projeto, do tamanho e da complexidade, então passo os valores na nossa primeira conversa. Os valores de hospedagem também podem mudar com o tempo, mas nada é cobrado sem combinarmos antes. Não existe valor surpresa depois.</p>
+          </details>
+          <details>
+            <summary>Como funciona o pagamento?</summary>
+            <p>O pagamento é feito por Pix (não trabalho com cartão). Normalmente, 30% de sinal para começar e o restante na publicação oficial (ou na entrega, no caso de e-mails).</p>
+          </details>
+          <details>
+            <summary>Posso ver o site antes de pagar tudo?</summary>
+            <p>Pode. Publico uma prévia online para você navegar e aprovar. Com a aprovação e o restante pago, coloco o site no ar no domínio oficial.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="faq-group">
+        <h3>Projeto e prazo</h3>
+        <div>
+          <details>
+            <summary>Preciso ter o layout pronto?</summary>
+            <p>Se você já tem, é só me enviar que eu implemento. Se não tem, posso indicar um designer parceiro ou usar um template pronto para agilizar o projeto.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva?</summary>
+            <p>Costuma levar cerca de 14 dias corridos depois que eu recebo o layout. O prazo exato depende do tamanho e da complexidade do projeto.</p>
+          </details>
+          <details>
+            <summary>E se eu quiser mudar algo depois da entrega?</summary>
+            <p>Você tem uma semana para pedir até 10 ajustes simples, como trocar cores, textos ou fotos, sem custo. Se passar de 10, os ajustes extras são orçados à parte.</p>
+          </details>
+          <details>
+            <summary>Você também faz e-mail marketing?</summary>
+            <p>Faço. Eu desenvolvo o e-mail em HTML: responsivo, testado nos principais aplicativos e com adaptação para o modo escuro. Não faço os disparos nem cuido da base de contatos. Costumo cobrar o mesmo valor de uma landing page, porque o trabalho e o tempo de testes são parecidos.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="faq-group">
+        <h3>Domínio e hospedagem</h3>
+        <div>
+          <details>
+            <summary>Domínio e hospedagem estão incluídos?</summary>
+            <p>Sim, no primeiro ano. Eu registro o domínio, hospedo o site no meu plano e configuro tudo para você. Você não precisa mexer em nada técnico.</p>
+          </details>
+          <details>
+            <summary>Domínio e hospedagem ficam no nome de quem?</summary>
+            <p>No meu. Eu compro o domínio e mantenho o site nos meus planos de hospedagem, e cuido de toda a configuração.</p>
+          </details>
+          <details>
+            <summary>Já tenho domínio e hospedagem. Posso usar?</summary>
+            <p>Pode. Eu configuro e hospedo o site no que já é seu, com um custo adicional, e preciso do acesso para isso.</p>
+          </details>
+          <details>
+            <summary>Por quanto tempo vale?</summary>
+            <p>O primeiro ciclo é de 1 ano, em todos os planos. Depois, você renova a hospedagem e o domínio por mais 1 ano. Se preferir, também pode contratar por 2, 3, 4 anos ou mais. O valor da renovação é combinado com você antes de fechar o projeto.</p>
+          </details>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA INTERMEDIÁRIO. COPY PROVISÓRIA: ajuste a frase -->
+    <div class="faq-cta">
+      <p>Não achou sua dúvida aqui?</p>
+      <a class="btn btn--primary" href={SITE.whatsappUrl}>Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import { SITE } from '../../data/site';
+import { nav } from '../../data/nav';
+
+interface Props {
+  logo?: string;
+  navLinks?: { label: string; href: string }[];
+}
+
+const { navLinks = [] } = Astro.props;
+const links = navLinks.length ? navLinks : nav;
+---
+
+<header class="topbar" data-open="false">
+  <div class="wrap">
+    <a class="brand" href="#hero">Renan Duarte</a>
+
+    <nav class="nav" id="menu-principal" aria-label="Principal" data-nav>
+      <ul class="nav__list" role="list">
+        {links.map((link) => (
+          <li>
+            <a class="nav__link" href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn--primary btn--sm" href={SITE.whatsappUrl}>WhatsApp<span class="sr-only"> para pedir orçamento</span></a>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-nav-toggle>
+      <span class="sr-only">Abrir menu</span>
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,131 @@
+<!-- 03 TRABALHOS
+     Template dos 3 cases: meta → nome grande → uma linha → 2–3 destaques → link.
+     O restante do texto e as métricas completas foram para o <details> (nada foi cortado). -->
+<section id="trabalhos" aria-labelledby="t-trabalhos">
+  <div class="wrap">
+    <p class="label" aria-hidden="true">03 / Trabalhos</p>
+    <h2 id="t-trabalhos">Abra, navegue, teste.</h2>
+    <p class="intro">Os dois sites abaixo estão no ar: confira como carregam e como se comportam no celular e no computador. Nos e-mails, você vê o resultado em cada tela, nos modos claro e escuro.</p>
+
+    <div class="cases">
+
+      <!-- Case 1 -->
+      <article class="card card--site" aria-labelledby="case-nav">
+        <div class="card__head">
+          <p class="meta">Site institucional · Astro</p>
+          <h3 id="case-nav">Navegando IA</h3>
+          <p>Site sobre o uso responsável da inteligência artificial no ensino, voltado para escolas e professores. São várias páginas, com animações e um layout que se adapta bem do celular ao computador.</p>
+        </div>
+
+        <!-- Com imagem real: <img alt="..."> descrevendo o que aparece -->
+        <div class="ph card__media" role="img" aria-label="Captura do site Navegando IA">[ Imagem: captura do site Navegando IA ]</div>
+
+        <div class="card__facts">
+          <div role="group" aria-labelledby="notas-nav">
+            <p class="notas-t" id="notas-nav">Notas no Lighthouse (desktop):</p>
+            <dl class="scores">
+              <div><dt>Desempenho</dt><dd>98</dd></div>
+              <div><dt>Acessibilidade</dt><dd>91</dd></div>
+              <div><dt>SEO</dt><dd>92</dd></div>
+            </dl>
+          </div>
+
+          <details class="more">
+            <summary>Mais detalhes</summary>
+            <div class="body">
+              <p>Desenvolvi a partir do layout definido, com animações que acompanham a leitura sem deixar a navegação pesada.</p>
+              <p class="detalhes-t">Todas as notas (Lighthouse, desktop):</p>
+              <dl class="detalhes">
+                <div><dt>Desempenho</dt><dd>98</dd></div>
+                <div><dt>Acessibilidade</dt><dd>91</dd></div>
+                <div><dt>Boas práticas</dt><dd>96</dd></div>
+                <div><dt>SEO</dt><dd>92</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <a class="btn" target="_blank" rel="noopener noreferrer" href="https://naveavela.com.br/navegandoia/">Visitar o site<span class="sr-only"> Navegando IA</span></a>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="card card--site" aria-labelledby="case-pes">
+        <div class="card__head">
+          <p class="meta">Landing page · Astro</p>
+          <h3 id="case-pes">PES Formações</h3>
+          <p>Landing page para uma instituição de ensino de inglês. Desenvolvida a partir do layout aprovado, com animações suaves e uma estrutura leve para abrir rápido.</p>
+        </div>
+
+        <div class="ph card__media" role="img" aria-label="Captura da landing page PES Formações">[ Imagem: captura da landing page PES Formações ]</div>
+
+        <div class="card__facts">
+          <div role="group" aria-labelledby="notas-pes">
+            <p class="notas-t" id="notas-pes">Notas no PageSpeed (desktop):</p>
+            <dl class="scores">
+              <div><dt>Desempenho</dt><dd>99</dd></div>
+              <div><dt>Acessibilidade</dt><dd>92</dd></div>
+              <div><dt>SEO</dt><dd>100</dd></div>
+            </dl>
+          </div>
+
+          <details class="more">
+            <summary>Mais detalhes</summary>
+            <div class="body">
+              <p>No teste do PageSpeed, o conteúdo principal aparece em 0,7 segundo e a página não &quot;pula&quot; enquanto carrega.</p>
+              <p class="detalhes-t">Todas as notas:</p>
+              <dl class="detalhes">
+                <div><dt>Desempenho</dt><dd>99</dd></div>
+                <div><dt>Acessibilidade</dt><dd>92</dd></div>
+                <div><dt>Boas práticas</dt><dd>100</dd></div>
+                <div><dt>SEO</dt><dd>100</dd></div>
+              </dl>
+              <p class="detalhes-t">Detalhes (para quem quiser conferir):</p>
+              <dl class="detalhes">
+                <div><dt>Primeira imagem na tela</dt><dd>0,3 s</dd></div>
+                <div><dt>Conteúdo principal visível</dt><dd>0,7 s</dd></div>
+                <div><dt>Sem travamentos no carregamento</dt><dd>0 ms</dd></div>
+                <div><dt>Layout estável (nenhum deslocamento)</dt><dd>0</dd></div>
+              </dl>
+            </div>
+          </details>
+
+         <a class="btn" target="_blank" rel="noopener noreferrer" href="https://pesformacoes.com.br">Visitar a página<span class="sr-only"> PES Formações</span></a>
+        </div>
+      </article>
+
+      <!-- Case 3: e-mails (mesmo nível e mesmo template; os "destaques" são os visualizadores) -->
+      <article class="card card--email" aria-labelledby="case-email">
+        <div class="card__head">
+          <!-- MICROCOPY PROVISÓRIA (espelha o rótulo dos outros cases) -->
+          <p class="meta">E-mail marketing · HTML</p>
+          <h3 id="case-email">E-mails marketing em HTML</h3>
+          <p>Desenvolvo e-mails marketing em HTML para grandes empresas, como o PagBank: layout que se adapta ao celular e ao modo escuro, com conteúdo personalizado para cada destinatário. Cada e-mail é testado nos principais aplicativos antes do envio.</p>
+        </div>
+
+        <div class="viewers">
+          <p class="meta">Visualizadores do e-mail</p>
+          <div class="toggle" role="radiogroup" aria-label="Modo de cor do e-mail">
+            <label><input type="radio" name="tema" value="claro" checked><span>Claro</span></label>
+            <label><input type="radio" name="tema" value="escuro"><span>Escuro</span></label>
+          </div>
+          <p class="legenda">Alterne entre os modos claro e escuro e veja como o e-mail se adapta.</p>
+          <!-- Só se o mobile virar carrossel: remover o atributo hidden -->
+          <p class="legenda dica" hidden>Deslize para ver a versão no computador.</p>
+
+          <div class="frames">
+            <!-- Com prévia real em <iframe>: title obrigatório e sem tabindex positivo -->
+            <figure class="frame frame--desk">
+              <figcaption>Computador</figcaption>
+              <div class="ph" role="img" aria-label="Prévia do e-mail no computador">[ Prévia do e-mail · computador ]</div>
+            </figure>
+            <figure class="frame frame--mob">
+              <figcaption>Celular</figcaption>
+              <div class="ph" role="img" aria-label="Prévia do e-mail no celular">[ Prévia do e-mail · celular ]</div>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

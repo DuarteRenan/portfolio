@@ -1,49 +1,84 @@
 ---
+import { SITE, globalSchema } from '../data/site';
 
-const { title, description, image } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+interface Props {
+  /** Título da página. Sem ele, usa SITE.defaultTitle */
+  title?: string;
+  description?: string;
+  /** Descrição só para compartilhamento (OG/Twitter). Padrão: a description */
+  ogDescription?: string;
+  /** Caminho da imagem a partir de /public. Recomendado: 1200x630 */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  /** true em páginas que não devem ser indexadas (obrigado, política...) */
+  noindex?: boolean;
+  /** Schema extra da página (FAQPage, Service, BreadcrumbList...) */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogDescription,
+  image = SITE.ogImage,
+  imageAlt = SITE.ogImageAlt,
+  type = 'website',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const baseTitle = title ?? SITE.defaultTitle;
+const fullTitle = baseTitle.includes(SITE.name) ? baseTitle : `${baseTitle} | ${SITE.name}`;
+const shareDescription = ogDescription ?? description;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+
+const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+// Escapa "<" para o JSON nunca fechar o <script> por acidente
+const schemas = [globalSchema, ...extra].map((s) =>
+  JSON.stringify(s).replace(/</g, '\\u003c')
+);
 ---
 
-<head> 
-    <!-- SEO -->
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content={description} />
-    <meta name="author" content={title} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalURL} />
+<!-- Primário -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta
+  name="robots"
+  content={noindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+/>
+<meta name="author" content={SITE.name} />
+<meta name="theme-color" content={SITE.themeColor} />
+<meta name="color-scheme" content={SITE.colorScheme} />
+<meta name="format-detection" content="telephone=no" />
+<meta name="generator" content={Astro.generator} />
+<link rel="canonical" href={canonicalUrl} />
 
-  <!-- Twitter Card -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
+<!-- Ícones (arquivos em /public) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <!-- <meta property="og:url" content={url} /> -->
-    <meta property="og:image" content={image} />
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={shareDescription} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+<!-- Twitter / X (o resto ele herda do Open Graph) -->
+<meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-    <link rel="alternate icon" href="/favicon.png" />
-
-    <!-- Tipografia -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-
-     <script src="/scripts/aos.js" defer is:inline></script>
-    <script is:inline>
-      document.addEventListener('DOMContentLoaded', () => {
-        AOS.init({ once: true, offset: 50 });
-      });
-    </script>
-</head>
+<!-- JSON-LD -->
+{schemas.map((json) => <script type="application/ld+json" set:html={json} />)}

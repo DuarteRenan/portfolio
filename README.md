@@ -1,99 +1,122 @@
-# Portfolio - Renan Duarte
+# Portfólio — Renan Duarte
 
-A modern portfolio website showcasing creative solutions and projects built with **Astro** and **Tailwind CSS**.
+Site institucional e portfólio de Renan Duarte, desenvolvedor web front-end.
+Página única, em português (pt-BR), com foco em landing pages e criação de sites
+para profissionais liberais e pequenas empresas.
 
-## 🚀 Features
+## Stack
 
-- **Fast & Modern**: Built with Astro for optimal performance
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Project Showcase**: Display of landing pages and websites
-- **Email Marketing Section**: Showcase of responsive email campaigns with visual previews
-- **Smooth Animations**: AOS (Animate On Scroll) for engaging user experience
-- **Dark Mode Ready**: Modern dark theme with grain texture backgrounds
+| Camada       | Escolha                                              |
+| :----------- | :--------------------------------------------------- |
+| Framework    | [Astro](https://astro.build) 7 (site estático)        |
+| Estilo       | [Tailwind CSS](https://tailwindcss.com) 4 via plugin Vite |
+| Tipografia   | Archivo (400/600/700/800) pela Fonts API do Astro     |
+| Linguagem    | TypeScript (`strict`, via `astro/tsconfigs/strict`)   |
+| Gerenciador  | pnpm                                                  |
+| Extras       | `@astrojs/sitemap`, `@astrojs/check`                  |
 
-## 🏗️ Project Structure
+## Requisitos
+
+- Node.js `>= 22.23.4`
+- pnpm
+
+## Comandos
+
+Todos rodam na raiz do projeto:
+
+| Comando          | Ação                                              |
+| :--------------- | :------------------------------------------------ |
+| `pnpm install`   | Instala as dependências                           |
+| `pnpm dev`       | Servidor local em `localhost:4321`                |
+| `pnpm build`     | Gera o site estático em `./dist/`                 |
+| `pnpm preview`   | Pré-visualiza o build local                       |
+| `pnpm astro check` | Verificação de tipos e diagnóstico do Astro     |
+
+## Estrutura
 
 ```text
 /
-├── public/
-│   ├── grain-texture.avif      # Texture asset
-│   └── robots.txt
+├── public/                  # Ícones e arquivos servidos como estão
 ├── src/
-│   ├── assets/images/projects/ # Project images
 │   ├── components/
-│   │   ├── sections/           # Page sections
-│   │   │   ├── Hero.astro
-│   │   │   ├── ProjectsSection.astro
-│   │   │   ├── EmailMarketingSection.astro
-│   │   │   ├── Skills.astro
-│   │   │   ├── Career.astro
-│   │   │   ├── Contact.astro
-│   │   │   └── Footer.astro
-│   │   ├── Nav.astro
-│   │   └── SEO.astro
-│   ├── data/
-│   │   ├── projects.json
-│   │   └── socialLinks.json
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   ├── pages/
-│   │   ├── index.astro
-│   │   ├── 404.astro
-│   │   └── projects/
-│   ├── styles/
-│   │   └── global.css
-│   └── ...
-├── package.json
-├── astro.config.mjs
-└── tsconfig.json
+│   │   ├── layout/          # MainNav, Footer
+│   │   ├── Hero, Servicos, Trabalhos, Processo,
+│   │   │   Sobre, Faq, Contato
+│   │   └── SEO.astro        # Metadados, Open Graph, JSON-LD
+│   ├── data/                # Conteúdo e listas repetidas
+│   │   ├── site.ts          # Nome, URL, e-mail, redes, schemas
+│   │   ├── servicos.ts      # Lista de serviços
+│   │   ├── social.ts        # Lista de redes
+│   │   └── copy.ts
+│   ├── layouts/Layout.astro # <html>, fontes, navegação, footer
+│   ├── pages/index.astro    # Única rota; compõe as seções
+│   ├── scripts/main.js      # JS global (hoje vazio)
+│   └── styles/
+│       ├── global.css       # Base, utilitários e componentes
+│       └── tokens.css       # Design tokens expostos ao Tailwind (@theme)
+├── astro.config.mjs         # site, sitemap, Tailwind, fontes
+├── DESIGN.md                # Fonte da verdade visual
+└── AGENTS.md                # Regras de trabalho no repositório
 ```
 
-## 🎯 Sections
+## Seções da página
 
-- **Hero**: Eye-catching introduction
-- **Projects**: Showcase of landing pages and websites
-- **Email Marketing**: 4 responsive email campaign previews (Clube Pag, Modern Layout Template, Modelo Antigo, Sedex Hoje)
-- **Skills**: Technical expertise display
-- **Career**: Professional experience and timeline
-- **Contact**: Get in touch section
-- **Footer**: Links and information
+A home é montada em `src/pages/index.astro`, nesta ordem:
 
-## 🧞 Commands
+1. **Hero** — chamada principal
+2. **Serviços** — o que é desenvolvido
+3. **Trabalhos** — cases com notas de performance (Lighthouse/PageSpeed)
+4. **Processo** — como o trabalho acontece
+5. **Sobre** — apresentação pessoal
+6. **FAQ** — dúvidas frequentes em acordeão nativo (`<details>`)
+7. **Contato** — chamada final
 
-Run from the project root:
+`MainNav` e `Footer` vêm do `Layout`, fora do `<main>`.
 
-| Command              | Action                                    |
-| :------------------- | :---------------------------------------- |
-| `pnpm install`       | Install dependencies                      |
-| `pnpm run dev`       | Start dev server at `localhost:4321`      |
-| `pnpm run build`     | Build production site to `./dist/`        |
-| `pnpm run preview`   | Preview build locally before deploying    |
-| `pnpm run astro ...` | Run Astro CLI commands                    |
+## Design system
 
-## 📦 Technologies
+`DESIGN.md` é a fonte da verdade visual e `src/styles/tokens.css` é a fonte da
+verdade dos valores. Regras centrais:
 
-- **Astro** - Static site builder
-- **Tailwind CSS** - Utility-first CSS framework
-- **JavaScript** - Interactive features
-- **AOS** - Animate On Scroll library
-- **Remix Icons** - Icon library
+- Tema escuro único, cantos retos, bordas de 1px, sem sombras nem gradientes.
+- Cor, tipografia, espaçamento, z-index e movimento só via tokens.
+- Literais permitidos apenas em paddings/gaps/margens internos curtos, colunas
+  de grid, `aspect-ratio` e `max-width` de elementos pequenos.
+- Rótulos monoespaçados numerados (ex.: `02 / Serviços`).
+- Mobile-first, breakpoints em 40em, 48em e 64em.
 
-## 🎨 Design
+Nada de hex, `px` ou `rem` soltos fora de `tokens.css`.
 
-- Modern dark theme with blue-to-teal gradient accents
-- Responsive grid layouts
-- Smooth hover animations
-- Professional card-based design patterns
-- Cross-client compatible email marketing examples
+## Conteúdo e dados
 
-## 📄 Recent Updates
+- Textos de lista (projetos, serviços, processo, FAQ, redes) ficam em `src/data/`.
+- Texto único pode ficar dentro do componente.
+- Dados globais do site (nome, URL, e-mail, redes, schemas) ficam em
+  `src/data/site.ts`. A URL deve ser a mesma de `site` em `astro.config.mjs`.
+- Nunca inventar números, depoimentos, links ou telefones.
 
-- Added Email Marketing section with 4 project cards showcasing responsive email campaigns
-- Integrated live preview images for email campaigns
-- Added links to GitHub repositories for each email project
+## SEO e metadados
 
-## 👀 Want to learn more?
+`src/components/SEO.astro` gera título, description, canonical, robots, Open
+Graph, Twitter Card e JSON-LD (`Person` + `WebSite`, com espaço para schemas
+extras por página). O `Layout` repassa as props e o sitemap é gerado por
+`@astrojs/sitemap`.
 
-- [Astro Documentation](https://docs.astro.build)
-- [Tailwind CSS Documentation](https://tailwindcss.com)
-- [Portfolio Live](https://renanduarte.dev)
+## Acessibilidade
+
+- HTML semântico, headings em ordem, `aria-labelledby` nas seções.
+- Skip link, foco visível em tudo que recebe foco e alvos de toque de 44px.
+- Animações, quando existirem, só com `transform`/`opacity` e desligadas em
+  `prefers-reduced-motion`.
+
+## Pendências conhecidas
+
+Itens ainda não finalizados no momento deste commit:
+
+- `src/pages/index.astro` usa título/description provisórios e um `<main>`
+  aninhado dentro do `<main>` do `Layout`.
+- `src/data/servicos.ts` e `src/data/social.ts` têm dados de exemplo (`'...'`);
+  `src/data/copy.ts` e `src/scripts/main.js` estão vazios.
+- Imagens de Open Graph e ícones `apple-touch-icon` / `site.webmanifest`
+  referenciados em `SEO.astro` ainda não estão em `public/`.
+- Movimento (entrada do hero, reveal no scroll, hovers) ainda não implementado.

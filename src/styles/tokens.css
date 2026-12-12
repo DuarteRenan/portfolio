@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+}
+
+@theme {
+  /* Cor */
+  --bg: oklch(0.1776 0 89.88);
+  --text: oklch(0.9551 0 89.88);
+  --text-muted: oklch(0.6862 0 89.88);
+  --border: oklch(0.9551 0 89.88);
+  --line-soft: oklch(0.3485 0 89.88);
+  --box: oklch(0.235 0 89.88);
+  --accent: oklch(0.6824 0.2108 37.7);
+
+  /* Prévias de e-mail (placeholders: simulam o app de e-mail, não a UI do site) */
+  --preview-claro-bg: var(--text);
+  --preview-claro-fg: var(--bg);
+  --preview-escuro-bg: var(--box);
+  --preview-escuro-fg: var(--text-muted);
+
+  /* Fontes (--font-archivo vem da Fonts API do Astro) */
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-archivo);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Tamanhos de texto */
+  --fs-label: .8125rem;
+  --fs-small: .9375rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.125rem;
+  --fs-sub: clamp(1.125rem, 1vw + .9rem, 1.5rem);
+  --fs-h3: clamp(1.5rem, 1vw + 1.25rem, 2rem);
+  --fs-case: clamp(2rem, 4vw + 1rem, 3.5rem);
+  --fs-h2: clamp(2.25rem, 6vw + .75rem, 6rem);
+  --fs-h1: clamp(2.25rem, 7vw + 1rem, 7.5rem);
+  --fs-stat: 2.5rem;
+
+  /* Entrelinha e tracking */
+  --lh-display: .98;
+  --lh-title: 1.05;
+  --lh-snug: 1.2;
+  --lh-body: 1.55;
+  --track-display: -.04em;
+  --track-title: -.03em;
+  --track-tight: -.02em;
+  --track-label: .08em;
+
+  /* Layout */
+  --container: 80rem;
+  --pad: 1.25rem;
+  --header-h: 3.75rem;
+  --target: 2.75rem;          /* alvo de toque mínimo (44px) */
+  --measure: 40rem;           /* largura de leitura */
+  --measure-narrow: 32rem;
+  --gap-col: 2.5rem;
+  --gap-col-lg: 4rem;
+  --z-header: 10;
+  --z-skip: 20;
+  --focus-ring: 2px solid var(--text);
+  --focus-offset: 3px;
+
+  /* Espaçamento vertical */
+  --space-section: clamp(4rem, 12vw, 10rem);
+  --space-block: clamp(2.5rem, 6vw, 5rem);
+  --space-item: clamp(1.5rem, 3vw, 2rem);
+  --space-head: clamp(1rem, 2.5vw, 1.75rem);
+  --space-label: clamp(2rem, 6vw, 4rem);
+
+  /* Movimento (usado só quando as animações entrarem) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 400ms;
+}
+
+@media (min-width: 48em) {
+  :root { --pad: 2.5rem; }
+}

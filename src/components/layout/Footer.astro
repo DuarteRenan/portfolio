@@ -1,0 +1,12 @@
+---
+import { nav } from '../../data/nav';
+---
+
+<footer>
+  <div class="wrap">
+    <span>[ Footer ]</span>
+    <nav aria-label="Rodapé">
+      {nav.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+</footer>
