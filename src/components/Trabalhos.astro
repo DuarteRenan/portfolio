@@ -1,3 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import navegandoIa from '../assets/navegando-com-ia-page.png';
+import pesFormacoes from '../assets/pes-formacoes-page.png';
+import emailDesktopLight from '../assets/clubepag-desktop-light.png';
+import emailDesktopDark from '../assets/clubepag-desktop-dark.png';
+import emailMobileLight from '../assets/clubepag-mobile-light.png';
+import emailMobileDark from '../assets/clubepag-mobile-dark.png';
+---
+
 <!-- 03 TRABALHOS
      Template dos 3 cases: meta → nome grande → uma linha → 2–3 destaques → link.
      O restante do texto e as métricas completas foram para o <details> (nada foi cortado). -->
@@ -17,8 +27,19 @@
           <p>Site sobre o uso responsável da inteligência artificial no ensino, voltado para escolas e professores. São várias páginas, com animações e um layout que se adapta bem do celular ao computador.</p>
         </div>
 
-        <!-- Com imagem real: <img alt="..."> descrevendo o que aparece -->
-        <div class="ph card__media" role="img" aria-label="Captura do site Navegando IA">[ Imagem: captura do site Navegando IA ]</div>
+        <a class="media card__media card__media--link" target="_blank" rel="noopener noreferrer" href="https://naveavela.com.br/navegandoia/" aria-label="Ver projeto Navegando IA">
+          <Image
+            src={navegandoIa}
+            alt="Página inicial do site Navegando IA, com o título “IA na Educação” e uma família ao lado."
+            width={1200}
+            height={602}
+            loading="lazy"
+          />
+          <span class="card__hover" aria-hidden="true">
+            <span class="card__hover-title">Navegando IA</span>
+            <span class="card__hover-sub">ver projeto</span>
+          </span>
+        </a>
 
         <div class="card__facts">
           <div role="group" aria-labelledby="notas-nav">
@@ -56,7 +77,19 @@
           <p>Landing page para uma instituição de ensino de inglês. Desenvolvida a partir do layout aprovado, com animações suaves e uma estrutura leve para abrir rápido.</p>
         </div>
 
-        <div class="ph card__media" role="img" aria-label="Captura da landing page PES Formações">[ Imagem: captura da landing page PES Formações ]</div>
+        <a class="media card__media card__media--link" target="_blank" rel="noopener noreferrer" href="https://pesformacoes.com.br" aria-label="Ver projeto PES Formações">
+          <Image
+            src={pesFormacoes}
+            alt="Página inicial da landing page PES Formações, com o título “Sabemos que o seu maior desafio não é o ‘quê’, mas o ‘quem’.”"
+            width={1200}
+            height={602}
+            loading="lazy"
+          />
+          <span class="card__hover" aria-hidden="true">
+            <span class="card__hover-title">PES Formações</span>
+            <span class="card__hover-sub">ver projeto</span>
+          </span>
+        </a>
 
         <div class="card__facts">
           <div role="group" aria-labelledby="notas-pes">
@@ -113,14 +146,47 @@
           <p class="legenda dica" hidden>Deslize para ver a versão no computador.</p>
 
           <div class="frames">
-            <!-- Com prévia real em <iframe>: title obrigatório e sem tabindex positivo -->
             <figure class="frame frame--desk">
               <figcaption>Computador</figcaption>
-              <div class="ph" role="img" aria-label="Prévia do e-mail no computador">[ Prévia do e-mail · computador ]</div>
+              <div class="media">
+                <Image
+                  class="is-light"
+                  src={emailDesktopLight}
+                  alt="Prévia do e-mail do ClubePag no computador, no modo claro."
+                  width={603}
+                  height={2701}
+                  loading="lazy"
+                />
+                <Image
+                  class="is-dark"
+                  src={emailDesktopDark}
+                  alt="Prévia do e-mail do ClubePag no computador, no modo escuro."
+                  width={600}
+                  height={2701}
+                  loading="lazy"
+                />
+              </div>
             </figure>
             <figure class="frame frame--mob">
               <figcaption>Celular</figcaption>
-              <div class="ph" role="img" aria-label="Prévia do e-mail no celular">[ Prévia do e-mail · celular ]</div>
+              <div class="media">
+                <Image
+                  class="is-light"
+                  src={emailMobileLight}
+                  alt="Prévia do e-mail do ClubePag no celular, no modo claro."
+                  width={370}
+                  height={3729}
+                  loading="lazy"
+                />
+                <Image
+                  class="is-dark"
+                  src={emailMobileDark}
+                  alt="Prévia do e-mail do ClubePag no celular, no modo escuro."
+                  width={385}
+                  height={3683}
+                  loading="lazy"
+                />
+              </div>
             </figure>
           </div>
         </div>

@@ -13,7 +13,7 @@ export const SITE = {
   description:
     'Renan Duarte, desenvolvedor web front-end. Criador de sites, landing pages e e-mails marketing em HTML para profissionais liberais e pequenas empresas.',
 
-  ogImage: '/meta-img.png', // 1200x630, em /public
+  ogImage: '/og.png', // 1200x630, em /public
   ogImageAlt: 'Renan Duarte — Desenvolvedor web, criador de sites e landing pages',
 
   knowsAbout: [
@@ -34,6 +34,11 @@ export const SITE = {
   ],
 };
 
+export const socials = [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/renanduartedev/' },
+  { label: 'Instagram', url: 'https://www.instagram.com/renanduarts/' },
+];
+
 // Schema global (Person + WebSite). Em outro projeto, troque os tipos aqui.
 export const globalSchema = {
   '@context': 'https://schema.org',
@@ -46,7 +51,7 @@ export const globalSchema = {
       url: SITE.url,
       email: SITE.email,
       knowsAbout: SITE.knowsAbout,
-      sameAs: SITE.social,
+      sameAs: socials.map(({ url }) => url),
     },
     {
       '@type': 'WebSite',

@@ -1,12 +1,49 @@
 ---
 import { nav } from '../../data/nav';
+import { SITE, socials } from '../../data/site';
+
+const ano = new Date().getFullYear();
 ---
 
 <footer>
   <div class="wrap">
-    <span>[ Footer ]</span>
-    <nav aria-label="Rodapé">
-      {nav.map((link) => <a href={link.href}>{link.label}</a>)}
-    </nav>
+    <div class="footer-top">
+      <nav class="footer-col" aria-labelledby="footer-navegar">
+        <p class="label" id="footer-navegar">Navegar</p>
+        <ul role="list">
+          {nav.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-redes">
+        <p class="label" id="footer-redes">Redes</p>
+        <ul role="list">
+          {socials.map(({ label, url }) => (
+            <li>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener me"
+                aria-label={`${label} de Renan Duarte (abre em nova aba)`}
+              >{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <p class="label">Contato</p>
+        <a target="_blank" rel="noopener noreferrer" href={SITE.whatsappUrl}>WhatsApp</a>
+      </div>
+    </div>
+
+    <p class="footer-wordmark" aria-hidden="true"><span>Renan</span> <span>Duarte</span></p>
+
+    <div class="footer-bottom">
+      <p>© {ano} Renan Duarte · Praia Grande, SP</p>
+      <a href="#hero">Voltar ao topo</a>
+    </div>
   </div>
 </footer>

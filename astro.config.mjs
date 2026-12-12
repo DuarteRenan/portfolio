@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://www.renanduartedev.com.br',
+  site: 'https://renanduartedev.com.br',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
   compressHTML: true,
