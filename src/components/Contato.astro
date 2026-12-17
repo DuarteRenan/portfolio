@@ -3,13 +3,13 @@ import { SITE } from '../data/site';
 ---
 
 <!-- 07 CONTATO: botão logo depois do título e do texto -->
-<section class="contato text-black" style="background-color: var(--accent);" id="contato" aria-labelledby="t-contato">
+<section class="contato" id="contato" aria-labelledby="t-contato">
   <div class="wrap">
     <p class="label" aria-hidden="true">07 / Contato</p>
     <h2 id="t-contato">É só chamar. Quem responde sou eu.</h2>
     <p class="intro">Conte o que você precisa e eu respondo pelo WhatsApp, de segunda a sexta, das 9h às 18h30.</p>
 
-    <a class="btn text-white! bg-black" target="_blank" rel="noopener noreferrer" href={SITE.whatsappUrl}>Chamar no WhatsApp</a>
+    <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" href={SITE.whatsappUrl}>Chamar no WhatsApp</a>
 
     <p class="pedido">Na primeira mensagem, conte:</p>
     <ul role="list">
@@ -19,3 +19,12 @@ import { SITE } from '../data/site';
     </ul>
   </div>
 </section>
+
+<style>
+  /* 07 Contato */
+  .contato .intro { margin-bottom: 0; }
+  .contato .btn { margin-top: var(--space-item); }
+  .contato .pedido { font-weight: 600; margin: var(--space-block) 0 .5rem; }
+  .contato ul { border-top: 1px solid var(--line-soft); max-width: var(--measure-narrow); }
+  .contato li { padding: .75rem 0; border-bottom: 1px solid var(--line-soft); }
+</style>

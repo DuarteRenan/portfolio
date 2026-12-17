@@ -9,7 +9,7 @@ const ano = new Date().getFullYear();
   <div class="wrap">
     <div class="footer-top">
       <nav class="footer-col" aria-labelledby="footer-navegar">
-        <p class="label" id="footer-navegar">Navegar</p>
+        <p class="label" style="color: var(--accent);" id="footer-navegar">Navegar</p>
         <ul role="list">
           {nav.map((link) => (
             <li><a href={link.href}>{link.label}</a></li>
@@ -18,7 +18,7 @@ const ano = new Date().getFullYear();
       </nav>
 
       <nav class="footer-col" aria-labelledby="footer-redes">
-        <p class="label" id="footer-redes">Redes</p>
+        <p class="label" style="color: var(--accent);" id="footer-redes">Redes</p>
         <ul role="list">
           {socials.map(({ label, url }) => (
             <li>
@@ -34,16 +34,75 @@ const ano = new Date().getFullYear();
       </nav>
 
       <div class="footer-col">
-        <p class="label">Contato</p>
+        <p class="label" style="color: var(--accent);">Contato</p>
         <a target="_blank" rel="noopener noreferrer" href={SITE.whatsappUrl}>WhatsApp</a>
       </div>
     </div>
 
-    <p class="footer-wordmark" aria-hidden="true"><span>Renan</span> <span>Duarte</span></p>
+    <p class="footer-wordmark text-center" style="line-height: var(--lh-hero);" aria-hidden="true"><span>Renan</span> <span>Duarte</span></p>
 
-    <div class="footer-bottom">
-      <p>© {ano} Renan Duarte · Praia Grande, SP</p>
-      <a href="#hero">Voltar ao topo</a>
+    <div class="footer-bottom ">
+      <p class="uppercase! text-xs  text-center! w-full">© {ano} Renan Duarte · Praia Grande, SP</p>
     </div>
   </div>
 </footer>
+
+<style>
+  footer { border-top: 1px solid var(--divider); padding-block: 2rem; }
+  /* Todo o texto do footer é mono em caixa alta; o wordmark sobrescreve. */
+  footer .wrap {
+    display: grid; gap: var(--space-block);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+  }
+  .footer-top { display: grid; gap: var(--space-item); }
+  .footer-col .label { margin-bottom: .5rem; }
+  .footer-col ul { display: grid; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: var(--target); }
+  .footer-wordmark {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-wordmark);
+    font-weight: 800;
+    letter-spacing: var(--track-display);
+    line-height: var(--lh-display);
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  .footer-wordmark span { display: block; }
+  .footer-bottom { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+  .footer-bottom p { margin: 0; }
+
+  /* Links: seta ↗ sobe na diagonal à esquerda e o texto desliza para a direita */
+  footer a {
+    position: relative; display: inline-flex; align-items: center;
+    transition: transform var(--dur-base) var(--ease);
+  }
+  footer a::before {
+    content: "↗"; content: "↗" / "";
+    position: absolute; right: calc(100% + .25rem); top: 50%;
+    opacity: 0; pointer-events: none;
+    transform: translate(-.25rem, calc(-50% + .25rem));
+    transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+  }
+  footer a:hover,
+  footer a:focus-visible { transform: translateX(.25rem); }
+  footer a:hover::before,
+  footer a:focus-visible::before { opacity: 1; transform: translate(0, -50%); }
+
+  @media (min-width: 48em) {
+    .footer-top { grid-template-columns: repeat(3, 1fr); gap: var(--gap-col); }
+    .footer-wordmark span { display: inline; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    footer a,
+    footer a::before { transition: none; }
+    footer a:hover,
+    footer a:focus-visible { transform: none; }
+    footer a:hover::before,
+    footer a:focus-visible::before { transform: translate(0, -50%); }
+  }
+</style>

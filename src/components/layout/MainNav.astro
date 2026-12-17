@@ -16,7 +16,7 @@ const links = navLinks.length ? navLinks : nav;
     <a class="brand" href="#hero">Renan Duarte</a>
 
     <nav class="nav" id="menu-principal" aria-label="Principal" data-nav>
-      <ul class="nav__list" role="list">
+      <ul class="nav__list uppercase" role="list">
         {links.map((link) => (
           <li>
             <a class="nav__link" href={link.href}>{link.label}</a>
@@ -27,8 +27,124 @@ const links = navLinks.length ? navLinks : nav;
     </nav>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-nav-toggle>
-      <span class="sr-only">Abrir menu</span>
-      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="sr-only text-accent" style="color: var(--accent);">Abrir menu</span>
+      <span class="nav-toggle__bars text-accent" style="color: var(--accent);" aria-hidden="true"></span>
     </button>
   </div>
 </header>
+
+<style>
+  /* Cabeçalho fixo */
+  .topbar { position: sticky; top: 0; z-index: var(--z-header); background: var(--bg); border-bottom: 1px solid var(--divider); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--header-h); }
+  .brand {
+    display: inline-flex; align-items: center; min-height: var(--target);
+    font-weight: 700; letter-spacing: var(--track-tight); text-decoration: none;
+  }
+
+  /* Menu: mobile = painel de tela cheia; desktop (64em) = links em linha */
+  .nav {
+    position: fixed; inset: var(--header-h) 0 0; display: flex;
+    flex-direction: column; gap: 2rem;
+    padding: 1.5rem var(--pad) 2rem;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+  @media (max-width: 63.999em) {
+    /* <body> é do Layout: precisa de :global para alcançar o elemento. */
+    :global(body):has(.topbar[data-open="true"]) { overflow: hidden; }
+
+    /* Painel desce de cima para baixo com fade in; sai pelo topo com fade out. */
+    .nav {
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(calc(-100% - var(--header-h)));
+      transition:
+        transform var(--dur-base) var(--ease),
+        opacity var(--dur-base) var(--ease),
+        visibility 0s linear var(--dur-base);
+    }
+    .topbar[data-open="true"] .nav {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateY(0);
+      transition:
+        transform var(--dur-base) var(--ease),
+        opacity var(--dur-base) var(--ease),
+        visibility 0s;
+    }
+
+    /* Conteúdo em fade-in escalonado na abertura; no fechamento sai junto. */
+    .nav__list li, .nav .btn {
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease);
+    }
+    .nav__list li:nth-child(1) { --i: 0; }
+    .nav__list li:nth-child(2) { --i: 1; }
+    .nav__list li:nth-child(3) { --i: 2; }
+    .nav__list li:nth-child(4) { --i: 3; }
+    .nav__list li:nth-child(5) { --i: 4; }
+    .nav__list li:nth-child(6) { --i: 5; }
+    .nav .btn { --i: 6; }
+    .topbar[data-open="true"] .nav__list li,
+    .topbar[data-open="true"] .nav .btn {
+      opacity: 1;
+      transition: opacity var(--dur-fast) var(--ease) calc(var(--dur-fast) * .4 * var(--i, 0));
+    }
+  }
+  .nav__list li + li { border-top: 1px solid var(--line-soft); }
+  .nav__link {
+    display: flex; align-items: center; min-height: var(--target);
+    padding-block: .5rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 800;
+    line-height: var(--lh-title);
+    text-decoration: none;
+  }
+  .nav__link:hover { text-decoration: underline; }
+  .nav .btn { width: 100%; margin-top: auto; }
+
+  .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: var(--target); height: var(--target); padding: 0;
+    background: none; border: 0; color: var(--text); cursor: pointer;
+  }
+  .nav-toggle__bars { position: relative; display: block; width: 1.5rem; height: .75rem; }
+  .nav-toggle__bars::before,
+  .nav-toggle__bars::after {
+    content: ""; position: absolute; left: 0;
+    width: 100%; height: 1px; background: currentColor;
+    transition:
+      transform var(--dur-fast) var(--ease),
+      top var(--dur-fast) var(--ease),
+      bottom var(--dur-fast) var(--ease);
+  }
+  .nav-toggle__bars::before { top: 0; }
+  .nav-toggle__bars::after { bottom: 0; }
+  .topbar[data-open="true"] .nav-toggle__bars::before { top: 50%; transform: translateY(-50%) rotate(45deg); }
+  .topbar[data-open="true"] .nav-toggle__bars::after { bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+
+  @media (min-width: 64em) {
+    .nav-toggle { display: none; }
+    .topbar[data-open] .nav {
+      position: static; display: flex; flex-direction: row; align-items: center;
+      gap: 2rem; margin-left: auto; padding: 0;
+      overflow: visible; background: none; border: 0;
+    }
+    .nav__list { display: flex; align-items: center; gap: 1.5rem; }
+    .nav__list li + li { border-top: 0; }
+    .nav__link { font-size: var(--fs-small); font-weight: 600; }
+    .nav .btn { width: auto; margin-top: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .topbar[data-open="true"] .nav,
+    .nav__list li,
+    .topbar[data-open="true"] .nav__list li,
+    .nav .btn,
+    .topbar[data-open="true"] .nav .btn,
+    .nav-toggle__bars::before,
+    .nav-toggle__bars::after { transition: none; }
+    .nav { transform: none; }
+  }
+</style>

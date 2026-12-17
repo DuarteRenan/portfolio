@@ -40,9 +40,11 @@
   --fs-h1: clamp(2.25rem, 7vw + 1rem, 7.5rem);
   --fs-wordmark: clamp(2.5rem, 12vw, 10rem);
   --fs-stat: 2.5rem;
+  --fs-hero: clamp(4.5rem + 1vw, 12vw, 10rem);
 
   /* Entrelinha e tracking */
   --lh-display: .98;
+  --lh-hero: .72;              /* lockup do h1 do hero (exceção ao --lh-display) */
   --lh-title: 1.05;
   --lh-snug: 1.2;
   --lh-body: 1.55;
@@ -52,7 +54,7 @@
   --track-label: .08em;
 
   /* Layout */
-  --container: 80rem;
+  --container: 96rem;
   --pad: 1.25rem;
   --header-h: 3.75rem;
   --target: 2.75rem;          /* alvo de toque mínimo (44px) */

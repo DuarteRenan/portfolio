@@ -1,21 +1,99 @@
 ---
-import { SITE } from '../data/site';
+import { SITE } from "../data/site";
 ---
 
 <!-- 01 HERO -->
 <section class="hero" id="hero" aria-labelledby="t-hero">
-  <div class="wrap">
-   <div class="hero-top">
-      <p class="label">Renan Duarte — Desenvolvedor web</p>
-      <p class="label"><span aria-hidden="true" class="bullet" style="color:var(--accent);">●</span> Disponível para novos projetos</p>
+  <div class="wrap flex flex-col  gap-3">
+    <div class="hero-top flex flex-col max-w-fit justify-start ">
+      <h1 id="t-hero" class="hero-title" style="word-wrap: nowrap;">
+        RENAN <br aria-hidden="true" role="none" />DUARTE
+      </h1>
+      <p class="label inline-block pl-4">
+        Desenvolvedor web
+      </p>
     </div>
-    <h1 id="t-hero" class="font-archivo">Quem pesquisa você decide em segundos.</h1>
-    <div class="hero-foot">
-      <p class="sub">Seu site precisa estar à altura. <br>Crio sites, landing pages e e-mails marketing em HTML para profissionais e pequenas empresas.</p>
+
+    <div class="hero-foot max-w-fit">
+      <p class="sub">
+        Sites, landing pages e e-mails marketing em HTML para profissionais e
+        pequenas empresas.
+      </p>
       <div class="ctas">
-        <a class="btn btn--primary" target="_blank" rel="noopener noreferrer" href={SITE.whatsappUrl}>Falar no WhatsApp</a>
-        <a class="btn" href="#trabalhos">Ver trabalhos</a>
+        <a
+          class="btn btn--primary"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={SITE.whatsappUrl}
+        >
+          Falar no WhatsApp
+        </a>
+        <a class="btn" href="#trabalhos">
+          Ver trabalhos
+        </a>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* 01 Hero (exceção: sem border-top, altura da tela) */
+  .hero {
+    border-top: 0;
+    z-index: 0; /* fica atrás das seções que sobem sobre o hero pinado */
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    padding-block: var(--space-block);
+    display: flex;
+  }
+  .hero .wrap {
+   
+  }
+  .hero h1 {
+    line-height: var(--lh-hero);
+  }
+  .hero .label {
+    margin: 0;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 0.5rem 1.5rem;
+  }
+  .hero-foot {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+  }
+  .hero .sub {
+    max-width: 40ch;
+    font-size: var(--fs-sub);
+    margin: 0;
+  }
+  .hero .ctas {
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
+  }
+  .hero .ctas .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero-title{
+    font-size: var(--fs-hero);
+  }
+  @media (min-width: 40em) {
+    .hero .ctas .btn {
+      flex: 0 0 auto;
+    }
+  }
+  @media (min-width: 48em) {
+    .hero .ctas {
+      order: 0;
+      margin: 2rem 0 0;
+    }
+  }
+</style>

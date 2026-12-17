@@ -27,3 +27,17 @@ import renanDuarte from '../assets/renan-duarte.jpg';
     </div>
   </div>
 </section>
+
+<style>
+  /* 05 Sobre */
+  .h2--solo { margin-bottom: var(--space-block); }
+  .sobre-grid { display: grid; gap: var(--space-item); }
+  .sobre-grid > * { min-width: 0; }
+  .sobre-grid .media { aspect-ratio: 4 / 3; }
+  .sobre-grid .media img { object-position: 50% 20%; }
+  .sobre-grid p { max-width: var(--measure); font-size: var(--fs-lead); }
+  @media (min-width: 64em) {
+    .sobre-grid { grid-template-columns: 5fr 7fr; gap: var(--gap-col-lg); align-items: start; }
+    .sobre-grid .media { aspect-ratio: 4 / 5; }
+  }
+</style>

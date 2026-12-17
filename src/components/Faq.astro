@@ -12,7 +12,7 @@ import { SITE } from '../data/site';
     <div class="faq">
 
       <div class="faq-group">
-        <h3>Valores e pagamento</h3>
+        <h3 class="label">Valores e pagamento</h3>
         <div>
           <details>
             <summary>Quanto custa?</summary>
@@ -30,7 +30,7 @@ import { SITE } from '../data/site';
       </div>
 
       <div class="faq-group">
-        <h3>Projeto e prazo</h3>
+        <h3 class="label">Projeto e prazo</h3>
         <div>
           <details>
             <summary>Preciso ter o layout pronto?</summary>
@@ -52,7 +52,7 @@ import { SITE } from '../data/site';
       </div>
 
       <div class="faq-group">
-        <h3>Domínio e hospedagem</h3>
+        <h3 class="label">Domínio e hospedagem</h3>
         <div>
           <details>
             <summary>Domínio e hospedagem estão incluídos?</summary>
@@ -82,3 +82,20 @@ import { SITE } from '../data/site';
     </div>
   </div>
 </section>
+
+<style>
+  /* 06 FAQ */
+  .faq { border-top: 1px solid var(--divider); }
+  .faq-group { display: grid; gap: 1rem; padding-block: var(--space-item); }
+  .faq-group + .faq-group { border-top: 1px solid var(--line-soft); }
+  .faq-group > h3 { margin: 0; font-weight: 600; line-height: 1.3; }
+  .faq details { border-bottom: 1px solid var(--line-soft); }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary { padding: 1.25rem 0; font-weight: 600; font-size: var(--fs-sub); line-height: var(--lh-snug); overflow-wrap: anywhere; hyphens: auto; }
+  .faq details p { margin: 0; padding-bottom: 1.25rem; max-width: var(--measure); background: var(--bg); font-size: var(--fs-body); line-height: var(--lh-body); E}
+  @media (min-width: 64em) {
+    .faq-group { grid-template-columns: 1fr 2fr; gap: var(--gap-col); }
+  }
+  .faq-cta { margin-top: var(--space-block); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .faq-cta p { margin: 0; font-weight: 600; font-size: var(--fs-lead); }
+</style>

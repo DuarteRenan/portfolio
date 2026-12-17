@@ -1,5 +1,5 @@
 <!-- 02 SERVIÇOS -->
-<section id="servicos" aria-labelledby="t-servicos" class="bg-surface">
+<section id="servicos" aria-labelledby="t-servicos">
   <div class="wrap">
     <p class="label" aria-hidden="true">02 / Serviços</p>
     <h2 id="t-servicos">O que eu desenvolvo</h2>
@@ -10,22 +10,35 @@
         <p class="idx" aria-hidden="true">02.1</p>
         <h3>Site institucional</h3>
         <p>Para profissionais e empresas que precisam de um endereço próprio na internet. Várias páginas organizadas apresentam quem você é, o que oferece e como falar com você, com a credibilidade de um site profissional.</p>
-        <p class="ideal">Ideal para: profissionais liberais e pequenas empresas.</p>
+        <p class="ideal note">Ideal para: profissionais liberais e pequenas empresas.</p>
       </article>
 
       <article class="item">
         <p class="idx" aria-hidden="true">02.2</p>
         <h3>Landing page</h3>
         <p>Uma página com um único objetivo: apresentar um serviço, produto ou campanha e levar o visitante a entrar em contato.</p>
-        <p class="ideal">Ideal para: divulgar um serviço, um produto ou uma campanha.</p>
+        <p class="ideal note">Ideal para: divulgar um serviço, um produto ou uma campanha.</p>
       </article>
 
       <article class="item">
         <p class="idx" aria-hidden="true">02.3</p>
         <h3>E-mail marketing em HTML</h3>
         <p>E-mails que aparecem certos no celular, no computador e no modo escuro (Dark Mode), em diferentes aplicativos de e-mail.</p>
-        <p class="ideal">Ideal para: empresas que já usam e-mail marketing.</p>
+        <p class="ideal note">Ideal para: empresas que já usam e-mail marketing.</p>
       </article>
     </div>
   </div>
 </section>
+
+<style>
+  /* 02 Serviços */
+  #servicos { background-color: var(--surface); }
+  .lista { border-top: 1px solid var(--divider); }
+  .item { padding: var(--space-item) 0; border-bottom: 1px solid var(--line-soft); }
+  .item .idx { margin-bottom: 1.5rem; }
+  .item .ideal { margin: 1.5rem 0 0; }
+  @media (min-width: 64em) {
+    .lista { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap-col); }
+    .item { border-bottom: 0; padding-block: var(--space-block) 0; }
+  }
+</style>

@@ -34,3 +34,15 @@
     </div>
   </div>
 </section>
+
+<style>
+  /* 04 Processo */
+  .steps { border-top: 1px solid var(--divider); counter-reset: step; }
+  .steps li { display: grid; gap: .5rem; padding: var(--space-item) 0; border-bottom: 1px solid var(--line-soft); }
+  .steps li::before { counter-increment: step; content: counter(step); font-family: var(--font-mono); font-size: var(--fs-lead); }
+  .steps h3, .steps p { margin: 0; }
+  @media (min-width: 64em) {
+    .steps li { grid-template-columns: 4rem 1fr 1.2fr; gap: var(--gap-col); align-items: start; }
+  }
+  .quem { margin-top: var(--space-block); max-width: var(--measure); }
+</style>
